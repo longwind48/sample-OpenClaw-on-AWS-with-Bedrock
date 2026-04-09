@@ -30,7 +30,7 @@ RUN npm install -g openclaw@latest clawhub@latest
 # These are available to all tenants with zero cold-start overhead.
 # To customize: override SKILLS_PREINSTALL at build time.
 ARG SKILLS_PREINSTALL="jina-reader deep-research-pro transcript gog summarize notion github himalaya slack firecrawl self-improving-agent api-gateway skill-vetter"
-RUN HOME=/root && mkdir -p /root/.openclaw && \
+RUN HOME=/root && mkdir -p /root/.openclaw /skills && \
     for skill in $SKILLS_PREINSTALL; do \
       for attempt in 1 2 3; do \
         clawhub install "$skill" --no-input --force && break; \
